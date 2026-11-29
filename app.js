@@ -4,7 +4,6 @@
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
   apkInfo: "Direct GitHub Release • Android 8.0+ • Verified Build",
-  // Jab aap GitHub Releases par APK upload kar dein, bas neeche wala link update kar dein:
   directApkUrl: "https://github.com"
 };
 
@@ -19,13 +18,13 @@ const DEVSTUDIO_PROJECTS = [
     url: HANA_RELEASE_CONFIG.directApkUrl
   },
   {
-    name: "Hana Master Admin Panel",
-    status: "CLOUD LIVE",
+    name: "Enterprise Admin & Cloud Panels",
+    status: "CUSTOM SOLUTIONS",
     isSoon: false,
     version: "v2.0",
-    desc: "Real-time Supabase cloud control center to manage users, coins, banners & live rooms.",
-    btnText: "Open Admin Panel ↗",
-    url: "https://github.io"
+    desc: "We engineer high-speed real-time cloud dashboards, user management consoles, and live control panels for mobile apps.",
+    btnText: "Custom Built by DevStudio",
+    url: "#featured"
   },
   {
     name: "TitanForge IDE",
@@ -60,7 +59,6 @@ const DEVSTUDIO_PROJECTS = [
 // INITIALIZE UI & DYNAMIC RENDERING
 // =========================================================================
 document.addEventListener("DOMContentLoaded", () => {
-  // Set Hana Featured Release Info
   const versionEl = document.getElementById("hanaVersion");
   const infoEl = document.getElementById("hanaApkInfo");
   const dlBtn = document.getElementById("hanaDownloadBtn");
@@ -69,7 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (infoEl) infoEl.textContent = HANA_RELEASE_CONFIG.apkInfo;
   if (dlBtn) dlBtn.href = HANA_RELEASE_CONFIG.directApkUrl;
 
-  // Render All Projects Grid
   const grid = document.getElementById("projectsGrid");
   if (grid) {
     grid.innerHTML = DEVSTUDIO_PROJECTS.map(proj => `
@@ -89,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
   }
 
-  // Copy Website Link Button
   const copyBtn = document.getElementById("copyShareBtn");
   const copyToast = document.getElementById("copyToast");
 
