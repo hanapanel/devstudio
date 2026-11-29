@@ -1,9 +1,9 @@
 // =========================================================================
-// DEVSTUDIO CENTRAL CONFIG — ONLY HANA DOWNLOAD BUTTON HAS DOWNLOAD LINK
+// DEVSTUDIO CENTRAL CONFIG — DIRECT .APK DOWNLOAD LOCKED
 // =========================================================================
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
-  apkInfo: "Direct GitHub Release • Android 8.0+ • Verified Build",
+  apkInfo: "Direct Official Build • 59.18 MB • Android 8.0+",
   directApkUrl: "https://github.com"
 };
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         ${
           proj.isDownloadable
-            ? `<a href="${proj.url}" class="p-badge-pill download-active" target="_blank" rel="noopener">${proj.btnText}</a>`
+            ? `<a href="${proj.url}" class="p-badge-pill download-active" download="Hana_Official_Test_v1.0.apk">${proj.btnText}</a>`
             : `<span class="p-badge-pill">${proj.btnText}</span>`
         }
       </article>
