@@ -1,5 +1,5 @@
 // =========================================================================
-// DEVSTUDIO CENTRAL CONFIG — UPDATE APK LINK & PROJECTS HERE ANYTIME!
+// DEVSTUDIO CENTRAL CONFIG — ONLY HANA DOWNLOAD BUTTON HAS DOWNLOAD LINK
 // =========================================================================
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
@@ -14,35 +14,36 @@ const DEVSTUDIO_PROJECTS = [
     isSoon: false,
     version: "v1.0.0",
     desc: "Real-time group voice rooms, PK battles, SVIP club, 3D leaderboards & live private inbox.",
-    btnText: "⬇ Download Test APK",
+    btnText: "⬇ Download Hana APK",
+    isDownloadable: true,
     url: HANA_RELEASE_CONFIG.directApkUrl
   },
   {
-    name: "Enterprise Admin & Cloud Panels",
-    status: "CUSTOM SOLUTIONS",
+    name: "Custom Admin & Cloud Panels",
+    status: "WEB SYSTEMS",
     isSoon: false,
     version: "v2.0",
-    desc: "We engineer high-speed real-time cloud dashboards, user management consoles, and live control panels for mobile apps.",
-    btnText: "Custom Built by DevStudio",
-    url: "#featured"
+    desc: "We build high-speed real-time cloud dashboards, user management consoles, and live control panels for mobile apps.",
+    btnText: "Engineered by DevStudio",
+    isDownloadable: false
   },
   {
     name: "TitanForge IDE",
-    status: "INTERNAL TOOL",
+    status: "BUILD ENGINE",
     isSoon: false,
     version: "v1.0",
-    desc: "Mobile-native Android build & compilation system running directly on Termux.",
-    btnText: "Native Java Engine",
-    url: "#featured"
+    desc: "Mobile-native Android compilation and APK packaging system designed for high-speed development.",
+    btnText: "Native Java Compiler",
+    isDownloadable: false
   },
   {
     name: "SVIP Badge Animator",
-    status: "UTILITY",
+    status: "MOTION STUDIO",
     isSoon: false,
     version: "v1.0",
-    desc: "Offline motion & particle studio for generating custom SVIP frames and animated badges.",
-    btnText: "Offline Studio",
-    url: "#featured"
+    desc: "Offline motion and particle engine for generating custom SVIP frames, ribbons, and animated badges.",
+    btnText: "Offline Particle Engine",
+    isDownloadable: false
   },
   {
     name: "DevStudio Global VPN",
@@ -51,7 +52,7 @@ const DEVSTUDIO_PROJECTS = [
     version: "In Dev",
     desc: "Free high-speed VPN network with 100+ global servers including India, Pakistan & Bangladesh.",
     btnText: "Launching Soon",
-    url: "#projects"
+    isDownloadable: false
   }
 ];
 
@@ -79,9 +80,11 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${proj.name}</h3>
           <p>${proj.desc}</p>
         </div>
-        <a href="${proj.url}" class="p-btn ${proj.isSoon ? '' : 'active'}" ${proj.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
-          ${proj.btnText}
-        </a>
+        ${
+          proj.isDownloadable
+            ? `<a href="${proj.url}" class="p-badge-pill download-active" target="_blank" rel="noopener">${proj.btnText}</a>`
+            : `<span class="p-badge-pill">${proj.btnText}</span>`
+        }
       </article>
     `).join("");
   }
