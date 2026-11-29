@@ -1,9 +1,10 @@
 // =========================================================================
-// DEVSTUDIO CENTRAL CONFIG — DIRECT .APK DOWNLOAD LOCKED
+// DEVSTUDIO CENTRAL CONFIG — DIRECT APK DOWNLOAD (NO NEW TAB REDIRECT)
 // =========================================================================
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
-  apkInfo: "Direct Official Build • 59.18 MB • Android 8.0+",
+  apkInfo: "Direct Official Build • 59.2 MB • Android 8.0+",
+  // Agar GitHub se copy kiya link alag ho toh bas neeche paste kar dein:
   directApkUrl: "https://github.com"
 };
 
@@ -66,7 +67,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (versionEl) versionEl.textContent = HANA_RELEASE_CONFIG.version;
   if (infoEl) infoEl.textContent = HANA_RELEASE_CONFIG.apkInfo;
-  if (dlBtn) dlBtn.href = HANA_RELEASE_CONFIG.directApkUrl;
+  if (dlBtn) {
+    dlBtn.href = HANA_RELEASE_CONFIG.directApkUrl;
+    dlBtn.removeAttribute("target");
+    dlBtn.setAttribute("download", "Hana_Official_Test_v1.0.apk");
+  }
 
   const grid = document.getElementById("projectsGrid");
   if (grid) {
