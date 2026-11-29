@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevStudio — Official App Hub & Developer Portal</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Top Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-name">DEVSTUDIO</span>
+        <span class="badge-official">OFFICIAL HUB</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#featured">Hana Build</a>
+        <a href="#projects">All Projects</a>
+        <a href="#install-guide">Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>ALL CLOUD &amp; VOICE ENGINES OPERATIONAL</span>
+      </div>
+      <h1>Next-Gen Android Apps &amp; <span class="gradient-text">Developer Tools</span></h1>
+      <p class="hero-sub">
+        Official release portal by <strong>DevStudio</strong>. Download verified native builds, test real-time voice engines, and explore custom developer utilities.
+      </p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn-primary">⬇ Get Hana Official Test APK</a>
+        <a href="#projects" class="btn-secondary">Explore All Projects</a>
+      </div>
+    </section>
+
+    <!-- Featured Project: HANA VOICE CHAT -->
+    <section id="featured" class="featured-section">
+      <div class="section-header">
+        <span class="mono-tag">// FEATURED RELEASE</span>
+        <h2>Official Beta &amp; Test Distribution</h2>
+      </div>
+
+      <div class="featured-card">
+        <div class="featured-top">
+          
+            <div class="app-logo-box">H</div>
+            <div>
+              <div class="title-row">
+                <h3>Hana — Group Voice Chat</h3>
+                <span class="live-badge">● LIVE TEST BUILD</span>
+              </div>
+              <p class="pkg-name">com.devstudio.hanavoice</p>
+            </div>
+          </div>
+          <div class="version-box">
+            <span class="v-label">VERSION</span>
+            <span class="v-num" id="hanaVersion">v1.0.0-Test</span>
+          </div>
+        </div>
+
+        <p class="featured-desc">
+          Party-based social group voice chat &amp; live gaming platform powered by Pure Native Java, ZEGOCLOUD Real-Time Audio, and Supabase Live Cloud Sync.
+        </p>
+
+        <div class="meta-pills">
+          <span class="pill">📱 Android 8.0+</span>
+          <span class="pill">🎙️ ZEGOCLOUD HD Voice</span>
+          <span class="pill">⚡ Supabase Realtime</span>
+          <span class="pill">🔐 Mandatory Account Auth</span>
+        </div>
+
+        <div class="changelog-box">
+          <div class="changelog-title">✨ What's Included in This Official Test Build:</div>
+          <ul>
+            <li><strong>Mandatory Login Gate:</strong> Secure sign-in via Google, Phone OTP, or User ID.</li>
+            <li><strong>Multi-Seat Voice Rooms:</strong> Real-time mic audio, mute/unmute &amp; live room controls.</li>
+            <li><strong>1-on-1 Live Inbox:</strong> Instant cross-device private messaging synced via cloud.</li>
+            <li><strong>SVIP Club &amp; 3D Leaderboards:</strong> Full UI/UX, Coin Chest tasks &amp; 8 Lucky Games.</li>
+          </ul>
+        </div>
+
+        <div class="download-bar">
+          <a id="hanaDownloadBtn" href="#" class="btn-download-main" target="_blank" rel="noopener">
+            <span class="dl-icon">⬇</span>
+            <span class="dl-text">
+              <strong>Download Hana APK</strong>
+              <small id="hanaApkInfo">Direct GitHub Release • Verified Clean Build</small>
+            </span>
+          </a>
+          <button id="copyShareBtn" class="btn-copy-link" title="Copy Website Link to Share">
+            🔗 Copy Share Link
+          </button>
+        </div>
+        <p id="copyToast" class="copy-toast">✅ DevStudio Portal link copied! Share it with your testers.</p>
+      </div>
+    </section>
+
+    <!-- All Projects Grid -->
+    <section id="projects" class="projects-section">
+      <div class="section-header">
+        <span class="mono-tag">// DEVSTUDIO ECOSYSTEM</span>
+        <h2>All Projects &amp; Tools</h2>
+      </div>
+      <div id="projectsGrid" class="projects-grid"></div>
+    </section>
+
+    <!-- Quick Tester Guide -->
+    <section id="install-guide" class="guide-section">
+      <div class="section-header">
+        <span class="mono-tag">// TESTER ONBOARDING</span>
+        <h2>How to Install &amp; Test Hana</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h4>Direct Download</h4>
+          <p>Tap the green <strong>Download Hana APK</strong> button above to get the official build directly from GitHub.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h4>Install Package</h4>
+          <p>Open the downloaded <code>.apk</code> file and allow <em>"Install from this source"</em> if prompted by Android.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h4>Login &amp; Join</h4>
+          <p>Sign in with your <strong>Google, Phone, or ID</strong> to test live voice rooms and private inbox messaging.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <strong>DevStudio Official</strong> • Engineered for Android &amp; Cloud</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
