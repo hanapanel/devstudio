@@ -1,11 +1,10 @@
 // =========================================================================
-// DEVSTUDIO CENTRAL CONFIG — DIRECT APK DOWNLOAD (NO NEW TAB REDIRECT)
+// DEVSTUDIO CENTRAL CONFIG — GOOGLE DRIVE DIRECT APK DOWNLOAD LOCKED
 // =========================================================================
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
   apkInfo: "Direct Official Build • 59.2 MB • Android 8.0+",
-  // Agar GitHub se copy kiya link alag ho toh bas neeche paste kar dein:
-  directApkUrl: "https://github.com"
+  directApkUrl: "https://google.com"
 };
 
 const DEVSTUDIO_PROJECTS = [
@@ -70,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (dlBtn) {
     dlBtn.href = HANA_RELEASE_CONFIG.directApkUrl;
     dlBtn.removeAttribute("target");
-    dlBtn.setAttribute("download", "Hana_Official_Test_v1.0.apk");
   }
 
   const grid = document.getElementById("projectsGrid");
@@ -87,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         ${
           proj.isDownloadable
-            ? `<a href="${proj.url}" class="p-badge-pill download-active" download="Hana_Official_Test_v1.0.apk">${proj.btnText}</a>`
+            ? `<a href="${proj.url}" class="p-badge-pill download-active">${proj.btnText}</a>`
             : `<span class="p-badge-pill">${proj.btnText}</span>`
         }
       </article>
