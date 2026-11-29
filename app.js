@@ -1,10 +1,10 @@
 // =========================================================================
-// DEVSTUDIO CENTRAL CONFIG — GOOGLE DRIVE DIRECT APK DOWNLOAD LOCKED
+// DEVSTUDIO CENTRAL CONFIG — DIRECT GITHUB PAGES HOSTING (ZERO REDIRECT)
 // =========================================================================
 const HANA_RELEASE_CONFIG = {
   version: "v1.0.0-Test",
-  apkInfo: "Direct Official Build • 59.2 MB • Android 8.0+",
-  directApkUrl: "https://google.com"
+  apkInfo: "Direct Server Download • 59.2 MB • Android 8.0+",
+  directApkUrl: "https://hanapanel.github.io/devstudio/Hana_Official_Test_v1.0.apk"
 };
 
 const DEVSTUDIO_PROJECTS = [
@@ -14,36 +14,39 @@ const DEVSTUDIO_PROJECTS = [
     isSoon: false,
     version: "v1.0.0",
     desc: "Real-time group voice rooms, PK battles, SVIP club, 3D leaderboards & live private inbox.",
-    btnText: "⬇ Download Hana APK",
-    isDownloadable: true,
-    url: HANA_RELEASE_CONFIG.directApkUrl
+    btnText: "⬇ Download Test APK",
+    url: HANA_RELEASE_CONFIG.directApkUrl,
+    isDirectApk: true
   },
   {
-    name: "Custom Admin & Cloud Panels",
-    status: "WEB SYSTEMS",
+    name: "Hana Master Admin Panel",
+    status: "CLOUD LIVE",
     isSoon: false,
     version: "v2.0",
-    desc: "We build high-speed real-time cloud dashboards, user management consoles, and live control panels for mobile apps.",
-    btnText: "Engineered by DevStudio",
-    isDownloadable: false
+    desc: "Real-time Supabase cloud control center to manage users, coins, banners & live rooms.",
+    btnText: "Open Admin Panel ↗",
+    url: "https://github.io",
+    isDirectApk: false
   },
   {
     name: "TitanForge IDE",
-    status: "BUILD ENGINE",
+    status: "INTERNAL TOOL",
     isSoon: false,
     version: "v1.0",
-    desc: "Mobile-native Android compilation and APK packaging system designed for high-speed development.",
-    btnText: "Native Java Compiler",
-    isDownloadable: false
+    desc: "Mobile-native Android build & compilation system running directly on Termux.",
+    btnText: "Native Java Engine",
+    url: "#featured",
+    isDirectApk: false
   },
   {
     name: "SVIP Badge Animator",
-    status: "MOTION STUDIO",
+    status: "UTILITY",
     isSoon: false,
     version: "v1.0",
-    desc: "Offline motion and particle engine for generating custom SVIP frames, ribbons, and animated badges.",
-    btnText: "Offline Particle Engine",
-    isDownloadable: false
+    desc: "Offline motion & particle studio for generating custom SVIP frames and animated badges.",
+    btnText: "Offline Studio",
+    url: "#featured",
+    isDirectApk: false
   },
   {
     name: "DevStudio Global VPN",
@@ -52,13 +55,11 @@ const DEVSTUDIO_PROJECTS = [
     version: "In Dev",
     desc: "Free high-speed VPN network with 100+ global servers including India, Pakistan & Bangladesh.",
     btnText: "Launching Soon",
-    isDownloadable: false
+    url: "#projects",
+    isDirectApk: false
   }
 ];
 
-// =========================================================================
-// INITIALIZE UI & DYNAMIC RENDERING
-// =========================================================================
 document.addEventListener("DOMContentLoaded", () => {
   const versionEl = document.getElementById("hanaVersion");
   const infoEl = document.getElementById("hanaApkInfo");
@@ -68,7 +69,10 @@ document.addEventListener("DOMContentLoaded", () => {
   if (infoEl) infoEl.textContent = HANA_RELEASE_CONFIG.apkInfo;
   if (dlBtn) {
     dlBtn.href = HANA_RELEASE_CONFIG.directApkUrl;
-    dlBtn.removeAttribute("target");
+    dlBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.location.href = HANA_RELEASE_CONFIG.directApkUrl;
+    });
   }
 
   const grid = document.getElementById("projectsGrid");
@@ -83,11 +87,12 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>${proj.name}</h3>
           <p>${proj.desc}</p>
         </div>
-        ${
-          proj.isDownloadable
-            ? `<a href="${proj.url}" class="p-badge-pill download-active">${proj.btnText}</a>`
-            : `<span class="p-badge-pill">${proj.btnText}</span>`
-        }
+        <a href="${proj.url}"
+           class="p-btn ${proj.isSoon ? '' : 'active'}"
+           ${proj.isDirectApk ? 'download="Hana_Official_Test_v1.0.apk"' : ''}
+           ${(!proj.isDirectApk && proj.url.startsWith('http')) ? 'target="_blank" rel="noopener"' : ''}>
+          ${proj.btnText}
+        </a>
       </article>
     `).join("");
   }
